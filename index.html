@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>McCain UI</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- SCROLL PROGRESS -->
+<div id="progress"></div>
+
+<!-- BACK TO TOP -->
+<button id="back-top" title="Back to top">&#8593;</button>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">
+    <img src="logo.png" alt="McCain">
+  </div>
+
+  <nav>
+    <a class="active">Home</a>
+    <a>Offers</a>
+    <a>Service</a>
+    <a>Pricing</a>
+    <a>About Us</a>
+  </nav>
+
+  <div class="nav-icons">
+    <div class="search-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="11" cy="11" r="7" stroke="#ff6a00" stroke-width="2"/>
+        <path d="M16.5 16.5l4 4" stroke="#ff6a00" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <img src="user.jpeg" class="user" alt="User">
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="eyebrow">&#128293; New Collection</div>
+    <h1>
+      <span class="brand">McCain</span> tasty snacks<br>
+      <span class="highlight">ready in minutes</span>
+    </h1>
+    <div class="tagline-wrap">
+      <p>Snacks that disappear as fast as you serve them!</p>
+    </div>
+    <p class="typed-accent" id="typed"></p>
+    <button class="hero-btn" onclick="window.location.href='order.html'">
+      Order Now
+      <span class="arrow">&#8250;</span>
+    </button>
+  </div>
+
+  <!-- ── HERO IMAGE CAROUSEL (fries1–fries5) ── -->
+  <div class="hero-img">
+    <div class="hero-carousel">
+      <img src="fries1.png" alt="Fries" class="hero-slide active">
+      <img src="fries2.png" alt="Fries" class="hero-slide">
+      <img src="fries3.png" alt="Fries" class="hero-slide">
+      <img src="fries4.png" alt="Fries" class="hero-slide">
+      <img src="fries5.png" alt="Fries" class="hero-slide">
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products reveal">
+  <p class="tag">Most liked product</p>
+  <h2 class="section-title">Our Fan Favourites</h2>
+
+  <div class="product-row">
+    <div class="product" style="--i:0" onclick="toggleZoom(this)">
+      <img src="smiles.png" alt="McCain Smiles">
+      <p>McCain Smiles</p>
+      <span onclick="window.location.href='order.html'">Order Now &#8250;</span>
+    </div>
+     
+    <div class="product" style="--i:2" onclick="toggleZoom(this)">
+      <img src="masalafries.png" alt="Masala Fries">
+      <p>Masala Fries</p>
+      <span onclick="window.location.href='order.html'">Order Now &#8250;</span>
+    </div>
+    <div class="product" style="--i:3" onclick="toggleZoom(this)">
+      <img src="potatobites.png" alt="Potato fries">
+      <p>Aloo Tikki</p>
+      <span onclick="window.location.href='order.html'">Order Now &#8250;</span>
+    </div>
+    
+  </div>
+</section>
+
+<!-- STRIP -->
+<section class="strip">
+  <div class="strip-track">
+    <span>Smile In Every Bite</span>
+    <span>Smile In Every Bite</span>
+    <span>Smile In Every Bite</span>
+    <span>Smile In Every Bite</span>
+    <span>Smile In Every Bite</span>
+    <span>Smile In Every Bite</span>
+    <span>Smile In Every Bite</span>
+    <span>Smile In Every Bite</span>
+  </div>
+</section>
+
+<!-- FACT SECTION -->
+<section class="facts">
+  <div class="facts-left reveal-left">
+    <img src="potato.png" alt="Potato">
+  </div>
+  <div class="facts-right reveal-right">
+    <span class="small-tag">McCain Facts</span>
+    <h2>
+      It is one of the <span>world's largest producers</span> of frozen potato products.
+    </h2>
+    <div class="facts-stat">
+      <div><div class="num" data-target="160">0</div><div class="lbl">Countries</div></div>
+      <div><div class="num" data-target="57">0</div><div class="lbl">Years of History</div></div>
+      <div><div class="num" data-target="22">0</div><div class="lbl">Global Plants</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORE -->
+<section class="store reveal">
+  <img src="map.jpeg" class="map" alt="Map">
+  <div class="store-text">
+    <p class="small">We found 4 stores nearby your location</p>
+    <h2>Order now from your <span>nearest store</span></h2>
+    <button class="store-btn" onclick="window.location.href='order.html'">Order Now</button>
+  </div>
+  <img src="bikerboy.png" class="delivery" alt="Delivery">
+</section>
+
+<!-- RECIPE -->
+<section class="recipe reveal">
+  <div class="recipe-img">
+    <img src="food.png" alt="Food">
+  </div>
+  <div class="recipe-text">
+    <span class="small-tag">Quick Recipe</span>
+    <h2>McCain Fries</h2>
+
+    <!-- ── RECIPE ICONS ── -->
+    <div class="recipe-icons">
+      <div class="recipe-icon-item">
+        <img src="icon1.png" alt="Step 1">
+      </div>
+      <div class="recipe-icon-item">
+        <img src="icon2.png" alt="Step 2">
+      </div>
+      <div class="recipe-icon-item">
+        <img src="icon3.png" alt="Step 3">
+      </div>
+    </div>
+
+    <ul>
+      <li>1 pack of McCain French Fries</li>
+      <li>2&#8211;3 tablespoons cooking oil</li>
+      <li>Salt (optional)</li>
+      <li>Tomato ketchup or dip</li>
+    </ul>
+    <button class="recipe-btn">&#9654; Watch Video</button>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="text reveal-left">
+    <h2>What our customers say about us</h2>
+    <div class="stars">
+      <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+    </div>
+    <blockquote>McCain snacks are my go-to quick snack. They are crispy, tasty, and super easy to prepare.</blockquote>
+    <h4>&#8212; Pradnya Ghadi</h4>
+  </div>
+  <div class="image reveal-right">
+    <img src="girl.jpeg" alt="Customer">
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <img src="logo.png" alt="McCain">
+    <p>&#169;2023 All Rights Reserved</p>
+  </div>
+  <div>
+    <h4>Menu</h4>
+    <p>Home</p>
+    <p>Offers</p>
+    <p>Service</p>
+    <p>About Us</p>
+  </div>
+  <div>
+    <h4>Information</h4>
+    <p>Menu</p>
+    <p>Quality</p>
+    <p>Fast Delivery</p>
+  </div>
+  <div>
+    <h4>Contact</h4>
+    <p>+123456789</p>
+    <p>info@food.com</p>
+    <p>India</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

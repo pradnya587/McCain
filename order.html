@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>McCain — Order Now</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sorder.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">
+    <img src="logo.png" alt="McCain">
+  </div>
+  <nav>
+    <a onclick="window.location.href='index.html'">Home</a>
+    <a>Offers</a>
+    <a>Service</a>
+    <a>Pricing</a>
+    <a>About Us</a>
+  </nav>
+  <div class="nav-icons">
+    <div class="search-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="11" cy="11" r="7" stroke="#ff6a00" stroke-width="2"/>
+        <path d="M16.5 16.5l4 4" stroke="#ff6a00" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <img src="user.png" class="user" alt="User">
+  </div>
+</header>
+
+<!-- ORDER PAGE HERO -->
+<section class="order-hero">
+  <div class="order-hero-text">
+    <span class="small-tag">&#128293; Place Your Order</span>
+    <h1>What are you <span>craving</span> today?</h1>
+    <p>Fresh, crispy, and golden — delivered to your door.</p>
+  </div>
+</section>
+
+<!-- PRODUCT SELECTION -->
+<section class="order-products">
+  <h2 class="section-title">Choose Your Snacks</h2>
+
+  <div class="order-grid">
+
+    <div class="order-card" data-name="McCain Smiles" data-price="120">
+      <div class="card-img-wrap">
+        <img src="smiles.png" alt="McCain Smiles">
+        <div class="badge">Bestseller</div>
+      </div>
+      <div class="card-info">
+        <h3>McCain Smiles</h3>
+        <p>Happy potato snacks kids love!</p>
+        <div class="card-bottom">
+          <span class="price">&#8377;120</span>
+          <div class="qty-ctrl">
+            <button class="qty-btn minus">&#8722;</button>
+            <span class="qty">0</span>
+            <button class="qty-btn plus">&#43;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-card" data-name="Cheese Shotz" data-price="150">
+      <div class="card-img-wrap">
+        <img src="potatobites.png" alt="Cheese Shotz">
+        <div class="badge">Popular</div>
+      </div>
+      <div class="card-info">
+        <h3>Cheese Shotz</h3>
+        <p>Crispy outside, cheesy inside.</p>
+        <div class="card-bottom">
+          <span class="price">&#8377;150</span>
+          <div class="qty-ctrl">
+            <button class="qty-btn minus">&#8722;</button>
+            <span class="qty">0</span>
+            <button class="qty-btn plus">&#43;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-card" data-name="Masala Fries" data-price="110">
+      <div class="card-img-wrap">
+        <img src="masalafries.png" alt="Masala Fries">
+        <div class="badge spicy">Spicy</div>
+      </div>
+      <div class="card-info">
+        <h3>Masala Fries</h3>
+        <p>A desi twist on classic fries.</p>
+        <div class="card-bottom">
+          <span class="price">&#8377;110</span>
+          <div class="qty-ctrl">
+            <button class="qty-btn minus">&#8722;</button>
+            <span class="qty">0</span>
+            <button class="qty-btn plus">&#43;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+     
+
+  </div>
+</section>
+
+<!-- ORDER SUMMARY + FORM -->
+<section class="order-form-section">
+
+  <!-- Cart Summary -->
+  <div class="cart-summary reveal-left">
+    <h2>Your Order</h2>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-msg">No items added yet.</p>
+    </div>
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">&#8377;0</span>
+    </div>
+  </div>
+
+  <!-- Delivery Form -->
+  <div class="delivery-form reveal-right">
+    <h2>Delivery Details</h2>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="fname" placeholder="Pradnya Ghadi">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" id="fphone" placeholder="+91 98765 43210">
+    </div>
+    <div class="form-group">
+      <label>Delivery Address</label>
+      <textarea id="faddress" placeholder="House no., Street, City, PIN" rows="3"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Payment Method</label>
+      <div class="pay-options">
+        <label class="pay-opt">
+          <input type="radio" name="pay" value="cod" checked> Cash on Delivery
+        </label>
+        <label class="pay-opt">
+          <input type="radio" name="pay" value="upi"> UPI / GPay
+        </label>
+        <label class="pay-opt">
+          <input type="radio" name="pay" value="card"> Card
+        </label>
+      </div>
+    </div>
+    <button class="place-order-btn" id="placeOrderBtn">
+      &#127881; Place Order
+    </button>
+  </div>
+
+</section>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-icon">&#127881;</div>
+    <h2>Order Placed!</h2>
+    <p id="modalMsg">Your snacks are on their way. Get ready to smile!</p>
+    <button class="modal-btn" onclick="window.location.href='index.html'">Back to Home</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script src="order.js"></script>
+</body>
+</html>
